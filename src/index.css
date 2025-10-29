@@ -1,0 +1,116 @@
+:root {
+  --bg-color: #f8f9fa;
+  --text-color: #1e1e1e;
+  --card-color: #ffffff;
+  --object-color: #cfe2ff;
+  --array-color: #d1f7c4;
+  --primitive-color: #fff3cd;
+}
+
+body.dark {
+  --bg-color: #1e1e1e;
+  --text-color: #f1f1f1;
+  --card-color: #2c2c2c;
+  --object-color: #334d80;
+  --array-color: #2e7d32;
+  --primitive-color: #8d6e63;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  background-color: var(--card-color);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.top-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+button.visualize { background-color: #007bff; color: #fff; }
+button.search { background-color: #28a745; color: #fff; }
+button.reset { background-color: #dc3545; color: #fff; }
+button.toggle { background-color: #6c757d; color: #fff; }
+button.view { background-color: #17a2b8; color: #fff; }
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  resize: vertical;
+  font-family: monospace;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.tree {
+  margin-top: 20px;
+  font-family: monospace;
+}
+
+ul {
+  list-style: none;
+  margin-left: 20px;
+  padding-left: 15px;
+  border-left: 2px solid #ccc;
+}
+
+li {
+  margin: 6px 0;
+}
+
+.node {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.node.object { background-color: var(--object-color); color: #003366; }
+.node.array { background-color: var(--array-color); color: #145a32; }
+.node.primitive { background-color: var(--primitive-color); color: #7a5200; }
+
+.node.highlight {
+  border: 2px solid red;
+  background-color: #ffe3e3;
+}
+
+@media (max-width: 768px) {
+  .container { padding: 1rem; }
+  textarea { height: 150px; }
+}
